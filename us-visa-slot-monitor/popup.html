@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Visa London Monitor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="flag">🇺🇸🇬🇧</span>
+        <div>
+          <div class="app-name">Visa Slot Monitor</div>
+          <div class="app-sub">London · UK Embassy · facility_id=17</div>
+        </div>
+      </div>
+      <div id="statusBadge" class="badge badge-paused">Paused</div>
+    </header>
+
+    <!-- Status Cards -->
+    <div class="status-grid">
+      <div class="status-card">
+        <div class="sc-label">Session</div>
+        <div id="sessionStatus" class="sc-value muted">Unknown</div>
+      </div>
+      <div class="status-card">
+        <div class="sc-label">Appt. Page</div>
+        <div id="apptPage" class="sc-value muted">Unknown</div>
+      </div>
+      <div class="status-card">
+        <div class="sc-label">Schedule ID</div>
+        <div id="scheduleId" class="sc-value mono muted">—</div>
+      </div>
+      <div class="status-card">
+        <div class="sc-label">Telegram</div>
+        <div id="telegramStatus" class="sc-value muted">—</div>
+      </div>
+      <div class="status-card wide">
+        <div class="sc-label">Last Check</div>
+        <div id="lastCheck" class="sc-value mono muted">Never</div>
+      </div>
+      <div class="status-card wide">
+        <div class="sc-label">Next Check</div>
+        <div id="nextCheck" class="sc-value mono muted">—</div>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <!-- Available Dates -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-title">Available Dates</span>
+        <span id="availableCount" class="section-count">0</span>
+      </div>
+      <div id="availableDates" class="dates-list muted-text">No data yet</div>
+    </section>
+
+    <!-- Matched Slots -->
+    <section class="section section-highlight">
+      <div class="section-header">
+        <span class="section-title">Matched Slots</span>
+        <span id="matchedCount" class="section-count matched">0</span>
+      </div>
+      <div id="matchedSlots" class="dates-list muted-text">No matches</div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button id="btnToggle" class="btn btn-primary">Start Monitoring</button>
+      <button id="btnCheckNow" class="btn btn-secondary">Check Now</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="btnOptions" class="link-btn">⚙ Settings</button>
+      <div class="footer-divider"></div>
+      <button id="btnLogs" class="link-btn">📋 Logs</button>
+    </footer>
+
+  </div>
+
+  <script src="polyfill.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "manifest_version": 2,
+  "name": "US Visa London Slot Monitor",
+  "version": "1.0.0",
+  "description": "Monitor US visa appointment slots in London (UK Embassy) and notify via Telegram.",
+  "author": "Your Name",
+
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "https://ais.usvisa-info.com/*",
+    "https://api.telegram.org/*",
+    "http://localhost:3001/*"
+  ],
+
+  "background": {
+    "scripts": [
+      "lib/utils.js",
+      "lib/storage.js",
+      "lib/logger.js",
+      "lib/api.js",
+      "lib/matcher.js",
+      "lib/telegram.js",
+      "lib/autologin.js",
+      "background.js"
+    ],
+    "persistent": true
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://ais.usvisa-info.com/en-gb/niv/schedule/*/appointment*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "US Visa London Slot Monitor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "web_accessible_resources": [
+    "logs.html"
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "us-visa-monitor@example.com",
+      "strict_min_version": "91.0"
+    }
+  }
+}

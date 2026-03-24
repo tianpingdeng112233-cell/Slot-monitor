@@ -1,0 +1,235 @@
+/* popup.css — redesigned for clarity */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #0f1117;
+  --surface:      #1a1d27;
+  --surface2:     #20243a;
+  --border:       #2a2e3e;
+  --accent:       #4f8ef7;
+  --accent-hover: #6da1ff;
+  --text:         #dde3f2;
+  --muted:        #6b7280;
+  --success:      #22c55e;
+  --warning:      #f59e0b;
+  --error:        #ef4444;
+  --radius:       8px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'Menlo', 'Consolas', 'Monaco', monospace;
+}
+
+html { width: 400px; }
+
+body {
+  font-family: var(--font);
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-width: 400px;
+}
+
+/* ── Container ─────────────────────────────────────────── */
+.container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.flag { font-size: 22px; line-height: 1; }
+.app-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.app-sub  { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+/* Badges */
+.badge {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-running { background: rgba(34,197,94,.18);  color: var(--success); border: 1px solid rgba(34,197,94,.35); }
+.badge-paused  { background: rgba(107,114,128,.18); color: var(--muted);   border: 1px solid rgba(107,114,128,.35); }
+.badge-error   { background: rgba(239,68,68,.18);   color: var(--error);   border: 1px solid rgba(239,68,68,.35); }
+
+/* ── Status Cards Grid ──────────────────────────────────── */
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.status-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  min-width: 0; /* prevent overflow */
+}
+.status-card.wide {
+  grid-column: span 1;
+}
+.sc-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.sc-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.4;
+}
+.sc-value.mono { font-family: var(--mono); font-size: 11px; }
+.sc-value.muted { color: var(--muted); }
+
+/* Colour states for sc-value */
+.ok      { color: var(--success) !important; }
+.err     { color: var(--error)   !important; }
+.warn    { color: var(--warning) !important; }
+
+/* ── Error Box ──────────────────────────────────────────── */
+.error-box {
+  background: rgba(239,68,68,.1);
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  color: var(--error);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.hidden { display: none !important; }
+
+/* ── Sections ───────────────────────────────────────────── */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+}
+.section-highlight {
+  border-color: rgba(34,197,94,.25);
+  background: rgba(34,197,94,.04);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+.section-count {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--border);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 0 7px;
+  min-width: 20px;
+  text-align: center;
+}
+.section-count.matched {
+  background: rgba(34,197,94,.2);
+  color: var(--success);
+}
+
+/* ── Date chips ─────────────────────────────────────────── */
+.dates-list { font-size: 12px; line-height: 1.8; }
+.muted-text { color: var(--muted); font-size: 12px; }
+
+.date-chip {
+  display: inline-block;
+  background: rgba(79,142,247,.12);
+  border: 1px solid rgba(79,142,247,.25);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin: 2px 3px 2px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.date-chip.matched {
+  background: rgba(34,197,94,.15);
+  border-color: rgba(34,197,94,.3);
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* ── Action Buttons ─────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-primary.stop { background: rgba(239,68,68,.8); color: #fff; }
+.btn-primary.stop:hover:not(:disabled) { background: var(--error); }
+.btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover:not(:disabled) { background: var(--surface2); }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 2px 0 4px;
+}
+.footer-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--border);
+  margin: 0 12px;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: color .15s, background .15s;
+}
+.link-btn:hover { color: var(--accent); background: rgba(79,142,247,.08); }
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }

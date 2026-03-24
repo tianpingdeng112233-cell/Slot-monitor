@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — US Visa London Monitor</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>🇺🇸🇬🇧 US Visa London Slot Monitor</h1>
+      <p class="sub">Configuration &amp; Settings</p>
+    </header>
+
+    <div id="flashMsg" class="flash hidden"></div>
+
+    <main class="content">
+
+      <!-- ---- Section: Polling ---- -->
+      <section class="card">
+        <h2 class="card-title">Monitor Settings</h2>
+
+        <div class="form-row">
+          <label for="pollInterval">Check Interval (minutes)</label>
+          <input type="number" id="pollInterval" min="5" max="1440" value="30" />
+          <span class="hint">Minimum 5 minutes recommended to avoid rate limiting.</span>
+        </div>
+      </section>
+
+      <!-- ---- Section: Date Matching ---- -->
+      <section class="card">
+        <h2 class="card-title">Date Matching Rules</h2>
+
+        <div class="form-row">
+          <label>Matching Mode</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="matchMode" value="before_or_equal" />
+              <span><strong>Before or equal to date</strong> — notify for any slot on or before a date</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="matchMode" value="range" />
+              <span><strong>Date range</strong> — notify for slots within a specific range</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="matchMode" value="whitelist" />
+              <span><strong>Specific dates</strong> — notify only for listed dates</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Before-or-equal -->
+        <div id="modeBeforeOrEqual" class="mode-panel">
+          <div class="form-row">
+            <label for="beforeOrEqualDate">Notify for slots on or before</label>
+            <input type="date" id="beforeOrEqualDate" />
+            <span class="hint">E.g. 2026-07-10 — any slot up to and including this date will trigger a notification.</span>
+          </div>
+        </div>
+
+        <!-- Range -->
+        <div id="modeRange" class="mode-panel hidden">
+          <div class="form-row">
+            <label for="rangeStart">Range Start Date</label>
+            <input type="date" id="rangeStart" />
+          </div>
+          <div class="form-row">
+            <label for="rangeEnd">Range End Date</label>
+            <input type="date" id="rangeEnd" />
+            <span class="hint">Notify for slots anywhere between these two dates (inclusive).</span>
+          </div>
+        </div>
+
+        <!-- Whitelist -->
+        <div id="modeWhitelist" class="mode-panel hidden">
+          <div class="form-row">
+            <label for="whitelistDates">Specific Dates (one per line, YYYY-MM-DD)</label>
+            <textarea id="whitelistDates" rows="4" placeholder="2026-07-06&#10;2026-07-08&#10;2026-07-15"></textarea>
+            <span class="hint">Only slots on exactly these dates will trigger a notification.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- Section: Auto-Login ---- -->
+      <section class="card">
+        <h2 class="card-title">Auto-Login (Session Recovery)</h2>
+        <p class="card-desc">
+          When the session expires (~1 hour), the extension can automatically log back in
+          and resume monitoring without any manual action.
+        </p>
+        <div class="security-note">
+          🔒 Credentials are stored locally in your browser only and are never sent anywhere
+          except the visa appointment site itself.
+        </div>
+
+        <div class="form-row" style="margin-top:12px">
+          <label class="checkbox-label">
+            <input type="checkbox" id="enableAutoLogin" />
+            <span><strong>Enable Auto-Login</strong> — automatically re-login when session expires</span>
+          </label>
+        </div>
+
+        <div id="autoLoginFields">
+          <div class="form-row">
+            <label for="loginEmail">ais.usvisa-info.com Email</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="off" />
+          </div>
+          <div class="form-row">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Your account password" autocomplete="new-password" />
+            <span class="hint">Stored in browser.storage.local — not synced to any server.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- Section: Telegram ---- -->
+      <section class="card">
+        <h2 class="card-title">Telegram Notifications</h2>
+        <p class="card-desc">
+          Create a bot via <a href="https://t.me/BotFather" target="_blank">@BotFather</a>,
+          get your Chat ID via <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a>.
+        </p>
+
+        <div class="form-row">
+          <label for="telegramBotToken">Bot Token</label>
+          <input type="password" id="telegramBotToken" placeholder="123456:ABC-DEF..." autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <label for="telegramChatId">Chat ID</label>
+          <input type="text" id="telegramChatId" placeholder="Your numeric chat ID" />
+        </div>
+
+        <div class="form-row form-row-inline">
+          <button id="btnTestTelegram" class="btn btn-secondary">Send Test Message</button>
+          <span id="telegramTestResult" class="inline-result"></span>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="enableErrorAlerts" />
+            <span>Send Telegram alert on errors (session expired, API failures)</span>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="enableStartMessage" />
+            <span>Send "Monitor started" message when monitoring begins</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ---- Section: Data Management ---- -->
+      <section class="card">
+        <h2 class="card-title">Data Management</h2>
+
+        <div class="form-row form-row-inline">
+          <button id="btnClearHistory" class="btn btn-danger-soft">Clear Notification History</button>
+          <span class="hint" style="margin-left:8px">Re-enables notifications for previously seen slots.</span>
+        </div>
+        <div class="form-row form-row-inline">
+          <button id="btnClearLogs" class="btn btn-danger-soft">Clear Logs</button>
+        </div>
+        <div class="form-row form-row-inline">
+          <a id="btnViewLogs" href="#" class="btn btn-secondary" target="_blank">View Logs →</a>
+        </div>
+      </section>
+
+      <!-- ---- Save ---- -->
+      <div class="save-bar">
+        <button id="btnSave" class="btn btn-primary">Save Settings</button>
+        <span id="saveResult" class="inline-result"></span>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="polyfill.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logs — US Visa London Monitor</title>
+  <link rel="stylesheet" href="logs.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-left">
+        <h1>📋 Monitor Logs</h1>
+        <p class="sub">Last 200 entries — newest first</p>
+      </div>
+      <div class="header-actions">
+        <select id="filterLevel">
+          <option value="">All levels</option>
+          <option value="error">Errors only</option>
+          <option value="warning">Warnings+</option>
+          <option value="info">Info+</option>
+        </select>
+        <button id="btnRefresh" class="btn btn-secondary">↻ Refresh</button>
+        <button id="btnClear" class="btn btn-danger-soft">Clear Logs</button>
+        <a href="options.html" class="btn btn-secondary">⚙ Settings</a>
+      </div>
+    </header>
+
+    <div id="logStats" class="stats-bar">Loading...</div>
+
+    <div id="logContainer" class="log-container">
+      <div class="muted center">Loading logs...</div>
+    </div>
+  </div>
+
+  <script src="polyfill.js"></script>
+  <script src="logs.js"></script>
+</body>
+</html>
